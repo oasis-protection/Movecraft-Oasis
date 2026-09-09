@@ -1,0 +1,12 @@
+# Movecraft-Oasis configuration.
+# Every row goes to Oasis under the name of the pilot, so "/lookup user <pilot>" shows the
+# crafts a player flew and "/rollback user <pilot>" puts them back where they were piloted.
+
+# Log the pilot sign and the release sign of a craft as an interaction, on pilot and on
+# release. "/lookup cause interaction" finds them.
+log-signs: true
+
+# Log every block of a craft: removed where the craft was piloted, placed where it was
+# released or where it sank. Chests, signs, and other block contents are stored with the
+# blocks, so a rollback brings them back as they were.
+log-blocks: true

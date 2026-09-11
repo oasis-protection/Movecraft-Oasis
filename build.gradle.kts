@@ -16,7 +16,7 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.+")
     compileOnly("net.countercraft:movecraft:8.0.0_beta-6")
-    compileOnly("com.oasis:oasis-api:1.0-SNAPSHOT")
+    compileOnly("com.oasis:oasis-api:2.0-SNAPSHOT")
 }
 
 group = "net.countercraft.movecraft.oasis"

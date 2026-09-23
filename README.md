@@ -34,7 +34,7 @@ Oasis command to see the words it takes.
 
 ## Install
 
-1. Run Paper on Java 25 with Movecraft 8 and Oasis 2.0-SNAPSHOT.
+1. Run Paper on Java 25 with Movecraft 8 and Oasis 3.0-SNAPSHOT.
 2. Put `Movecraft-Oasis.jar` in `plugins/` and start the server. Movecraft-Oasis writes
    `plugins/Movecraft-Oasis/config.yml`.
 
@@ -59,7 +59,7 @@ rows use `interaction`.
 ```
 
 The jar is `build/libs/Movecraft-Oasis.jar`. The build compiles against the Paper API, the
-Movecraft API from GitHub Packages, and `com.oasis:oasis-api:2.0-SNAPSHOT`.
+Movecraft API from GitHub Packages, and `com.oasis:oasis-api:3.0-SNAPSHOT`.
 
 ## License
 

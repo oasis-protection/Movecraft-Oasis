@@ -10,7 +10,7 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven { githubPackage("apdevteam/movecraft")(this) }
-    maven("https://nexus.telesphoreo.me/repository/oasis-snapshots/")
+    maven("https://telesphorepo.com/maven/oasis-snapshots/")
 }
 
 dependencies {

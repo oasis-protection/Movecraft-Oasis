@@ -23,10 +23,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Movecraft swaps a piloted craft for a sinking craft without a release event. The pending map
- * keeps the pilot by hit-box identity until the wreck moves, and the sinking map keeps it by
- * craft id after that. A wreck that never moves is still in the pending map when it is
- * released. Every handler runs on the main thread.
+ * Movecraft replaces a sinking craft without firing release. The replacement shares the hit box,
+ * so keep the pilot by hit-box identity until the first translation gives us the wreck UUID.
  */
 final class CraftListener implements Listener
 {

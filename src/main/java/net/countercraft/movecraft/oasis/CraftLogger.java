@@ -23,10 +23,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Turns a craft into Oasis rows. A pilot removes every block of the craft where it stands, and
- * a release places every block where the craft stopped, so the history reads like a player who
- * broke the craft in one place and built it in another. A rollback of the pilot then moves the
- * craft back.
+ * Log removal at pilot and placement at release. These edits let a rollback reverse the trip.
  */
 final class CraftLogger
 {
@@ -41,19 +38,16 @@ final class CraftLogger
         this.settings = settings;
     }
 
-    /** The pilot takes the craft: its blocks are logged as broken, and the pilot sign as used. */
     void logPilot(PilotedCraft craft)
     {
         log(craft, logger.by(craft.getPilot()), true, settings.logSigns(), craft.getPhaseBlocks());
     }
 
-    /** The pilot lets the craft go: its blocks are logged as placed, and the release sign as used. */
     void logRelease(PilotedCraft craft)
     {
         log(craft, logger.by(craft.getPilot()), false, settings.logSigns(), craft.getPhaseBlocks());
     }
 
-    /** A sunk craft comes to rest: its blocks are logged as placed by the pilot who lost it. */
     void logSunk(Craft craft, UUID pilot, Map<Location, BlockData> phased)
     {
         log(craft, logger.by(pilot), false, false, phased);
@@ -85,8 +79,7 @@ final class CraftLogger
                 continue;
             }
 
-            // A block with contents goes in as its state, so the row keeps a chest's items and a
-            // sign's text and a rollback brings them back.
+            // Pass the full tile state to retain inventory contents or sign text.
             boolean contents = state instanceof TileState;
             if (piloted)
             {
@@ -100,8 +93,7 @@ final class CraftLogger
                 }
                 continue;
             }
-            // A craft that stops in water sits where water was. Movecraft keeps that water as a
-            // phase block, so a rollback of the release puts the water back.
+            // Keep the displaced material so rolling back a release can restore it.
             BlockData displaced = phased.get(location);
             BlockData before = displaced == null ? AIR : displaced;
             if (contents)
@@ -115,7 +107,6 @@ final class CraftLogger
         }
     }
 
-    /** True for the sign the pilot clicks: the craft type, a subcraft rotate sign, or a release sign. */
     private static boolean isCraftSign(Sign sign, String typeName)
     {
         SignSide front = sign.getSide(Side.FRONT);
